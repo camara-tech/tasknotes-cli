@@ -11,6 +11,7 @@ npm install
 npm link  # Creates global 'tn' command
 ```
 
+
 ## Setup
 
 ```bash
@@ -197,6 +198,79 @@ Config stored at `~/.tasknotes-cli/config.json`:
 - Node.js 14+
 - TaskNotes plugin with API enabled
 - Optional: `fzf`, `jq`, `bat`
+
+## Using with Nix Flake
+
+### NixOS Installation
+
+Add tasknotes-cli to your NixOS configuration:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    tasknotes-cli.url = "github:callumalpass/tasknotes-cli";
+    tasknotes-cli.inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  outputs = { self, nixpkgs, tasknotes-cli, ... }: {
+    nixosConfigurations.your-hostname = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        {
+          environment.systemPackages = [
+            tasknotes-cli.packages.x86_64-linux.default
+          ];
+        }
+      ];
+    };
+  };
+}
+```
+
+### Home Manager Installation
+
+Add tasknotes-cli to your home-manager configuration:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    tasknotes-cli.url = "github:callumalpass/tasknotes-cli";
+    tasknotes-cli.inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  outputs = { self, nixpkgs, home-manager, tasknotes-cli, ... }: {
+    homeConfigurations.your-username = home-manager.lib.homeManagerConfiguration {
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      modules = [
+        {
+          home.packages = [
+            tasknotes-cli.packages.x86_64-linux.default
+          ];
+        }
+      ];
+    };
+  };
+}
+```
+
+After rebuilding your system (`sudo nixos-rebuild switch`) or home-manager configuration (`home-manager switch`), the `tn` command will be available.
+
+**Alternative usage methods:**
+
+```bash
+# Use temporarily without modifying your flake
+nix shell github:callumalpass/tasknotes-cli
+
+# Install globally to your Nix profile
+nix profile install github:callumalpass/tasknotes-cli
+
+# Run directly
+nix run github:callumalpass/tasknotes-cli -- [args]
+```
 
 ## License
 
