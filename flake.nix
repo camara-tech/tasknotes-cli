@@ -20,7 +20,7 @@
           src = ./.;
           
           # Use the package-lock.json for reproducible builds
-          npmDepsHash = "sha256-iFtwNuawpsjgORB9xeng4zvP6xi60wMj2vtxUsPHuQM=";
+          npmDepsHash = "sha256-voKsopjvsTTcpbA8lM0dbOF1fvvGItwL4ie33S8jnUs=";
           
           # Add makeWrapper for wrapProgram
           nativeBuildInputs = [ pkgs.makeWrapper ];
