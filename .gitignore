@@ -91,3 +91,5 @@ Thumbs.db
 # Build outputs
 dist/
 build/
+.nix-shell/
+result
